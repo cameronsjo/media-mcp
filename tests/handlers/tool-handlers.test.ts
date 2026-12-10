@@ -31,7 +31,6 @@ describe('shared tool handlers', () => {
           description: 'Example tool',
           inputSchema: {
             type: 'object',
-            additionalProperties: false,
             required: ['title'],
             properties: { title: { type: 'string' } },
           },
@@ -39,6 +38,30 @@ describe('shared tool handlers', () => {
       ],
     });
     expect(listed.tools[0].inputSchema).not.toHaveProperty('$schema');
+  });
+
+  it('keeps defaulted parameters optional in the listed input schema', () => {
+    const handlers = createToolHandlers(
+      [
+        {
+          name: 'defaults',
+          description: 'Tool with defaults',
+          inputSchema: z.object({
+            title: z.string(),
+            compact: z.boolean().default(true),
+            items: z.array(z.object({ id: z.string(), limit: z.number().default(5) })).optional(),
+          }),
+        },
+      ],
+      vi.fn(),
+      new Logger('test')
+    );
+    const schema = handlers.listTools().tools[0].inputSchema as {
+      required: string[];
+      properties: Record<string, unknown>;
+    };
+    expect(schema.required).toEqual(['title']);
+    expect(schema.properties).toHaveProperty('compact');
   });
 
   it('passes explicit arguments and error results through the shared call path', async () => {

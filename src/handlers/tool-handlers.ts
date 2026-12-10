@@ -21,7 +21,8 @@ export function createToolHandlers(
   function listTools(): ListToolsResult {
     return {
       tools: tools.map((tool) => {
-        const schema = z.toJSONSchema(tool.inputSchema);
+        // io: 'input' describes what callers send, so defaulted fields stay optional.
+        const schema = z.toJSONSchema(tool.inputSchema, { io: 'input' });
         // MCP supplies its own schema dialect; omit the JSON Schema declaration.
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const { $schema: _, ...schemaWithoutDialect } = schema as Record<string, unknown>;
