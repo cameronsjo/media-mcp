@@ -232,7 +232,7 @@ if (batchLookupTool) {
 /**
  * Build one low-level server for a serving unit. The SDK calls this factory
  * once per HTTP request and once per stdio connection, which keeps HTTP
- * stateless while retaining the existing Zod 3 tool schemas and execution
+ * stateless while retaining the existing Zod tool schemas and execution
  * path.
  */
 function createMcpServer(emitStdioLogs: boolean): Server {
@@ -266,7 +266,7 @@ function createMcpServer(emitStdioLogs: boolean): Server {
   }
 
   // Method-string registration is the v2 low-level API. It leaves tool input
-  // validation in executeToolCall, where the existing Zod 3 schemas remain
+  // validation in executeToolCall, where the existing Zod schemas remain
   // authoritative, while the SDK owns wire validation and era adaptation.
   server.setRequestHandler('tools/list', async () => handlers.listTools());
   server.setRequestHandler('logging/setLevel', async (request) => {

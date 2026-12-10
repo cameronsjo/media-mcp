@@ -230,7 +230,7 @@ describe('configuration', () => {
     expectValidationIssue(
       () => loadConfig(),
       'transport',
-      "Invalid enum value. Expected 'stdio' | 'http', received 'websocket'"
+      'Invalid option: expected one of "stdio"|"http"'
     );
 
     vi.stubEnv('MCP_TRANSPORT', undefined);
@@ -238,18 +238,18 @@ describe('configuration', () => {
     expectValidationIssue(
       () => loadConfig(),
       'logLevel',
-      "Invalid enum value. Expected 'debug' | 'info' | 'warn' | 'error', received 'trace'"
+      'Invalid option: expected one of "debug"|"info"|"warn"|"error"'
     );
 
     expectValidationIssue(
       () => ConfigSchema.parse({ cacheEnabled: 'true' }),
       'cacheEnabled',
-      'Expected boolean, received string'
+      'Invalid input: expected boolean, received string'
     );
     expectValidationIssue(
       () => ConfigSchema.parse({ httpPort: '3000' }),
       'httpPort',
-      'Expected number, received string'
+      'Invalid input: expected number, received string'
     );
   });
 
