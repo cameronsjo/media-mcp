@@ -178,7 +178,7 @@ describe('source response validation', () => {
       .filter((entry) => entry.data.action === 'response_validation_failed');
     expect(validationWarnings.map((entry) => entry.data.endpoint)).toEqual(['/movie/1/credits']);
     expect(validationWarnings[0].data.issues).toEqual([
-      { path: 'cast', message: 'Expected array, received string' },
+      { path: 'cast', message: 'Invalid input: expected array, received string' },
     ]);
   });
 

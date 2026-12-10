@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import { zodToJsonSchema } from 'zod-to-json-schema';
 import type { ListToolsResult } from '@modelcontextprotocol/server';
 import { Logger } from '../utils/logger.js';
 import type { LogLevel } from '../types/common.js';
@@ -22,7 +21,7 @@ export function createToolHandlers(
   function listTools(): ListToolsResult {
     return {
       tools: tools.map((tool) => {
-        const schema = zodToJsonSchema(tool.inputSchema, { $refStrategy: 'none' });
+        const schema = z.toJSONSchema(tool.inputSchema);
         // MCP supplies its own schema dialect; omit the JSON Schema declaration.
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const { $schema: _, ...schemaWithoutDialect } = schema as Record<string, unknown>;

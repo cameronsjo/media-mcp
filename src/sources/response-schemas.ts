@@ -73,6 +73,7 @@ export const TMDBMovieCreditsSchema = z
 export const TMDBWatchProvidersSchema = z
   .object({
     results: z.record(
+      z.string(),
       z
         .object({
           link: z.string().optional().default(''),
@@ -368,6 +369,7 @@ export const HardcoverBookSchema = z
     ratings_count: z.number().nullable().optional().default(null),
     cached_tags: z
       .record(
+        z.string(),
         z.array(
           z
             .object({
