@@ -43,7 +43,8 @@ jobs:
 
       # Reads package-lock.json only, so no install. The level is critical, not high,
       # because cheerio still pulls high-severity domutils and parse5 advisories that
-      # have no compatible fix. Move to high once a cheerio release clears them.
+      # have no compatible fix. Until this moves to high, a new high-severity advisory
+      # in any other package also passes. Raise it once a cheerio release clears them.
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=critical
 
