@@ -28,6 +28,25 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
+  audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+
+      # Reads package-lock.json only, so no install. The level is critical, not high,
+      # because cheerio still pulls high-severity domutils and parse5 advisories that
+      # have no compatible fix. Move to high once a cheerio release clears them.
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=critical
+
   test:
     runs-on: ubuntu-latest
 
