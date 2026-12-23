@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-- Updated `hono`, `@hono/node-server`, `cheerio`, and the MCP SDK packages to clear the published advisories that have a compatible fix. Advisories in `domutils`, `css-what`, and `parse5` remain: they arrive through `cheerio`, whose latest release still requires the affected major versions ([#70](https://github.com/cameronsjo/media-mcp/issues/70)).
+- Updated `hono`, `@hono/node-server`, `cheerio`, and the MCP SDK packages to clear the published advisories that have a compatible fix. Advisories in `domutils`, `css-what`, and `parse5` remain: they arrive through `cheerio`, whose latest release still requires the affected major versions. The `semver` update is tracked separately ([#70](https://github.com/cameronsjo/media-mcp/issues/70)).
 - The Docker image now builds on `node:22-slim` instead of `node:20-slim`. Node 20 is end-of-life and gets no fix for the October and November 2026 Node.js security releases. CI runs on Node 22 only, and `engines.node` is now `>=22` (CAM-721).
 - **Breaking:** the HTTP server now supports bearer-token authentication with `MCP_AUTH_TOKEN` on every route except `GET`/`HEAD /health` (exact path) and CORS preflight, compared in constant time. It refuses to start on a non-loopback host without a token unless `MCP_ALLOW_UNAUTHENTICATED=1` is set. The Docker image listens on `0.0.0.0` inside the container, so Docker deployments must set `MCP_AUTH_TOKEN` and configure clients to send it ([#47](https://github.com/cameronsjo/media-mcp/issues/47)).
 - Removed the `/.well-known/oauth-protected-resource` metadata route, which described OAuth support the server does not have.
