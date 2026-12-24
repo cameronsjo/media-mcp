@@ -33,3 +33,7 @@ coverage/
 
 # npm
 npm-debug.log*
+
+# Local Claude Code overrides and worktrees
+.claude/settings.local.json
+.claude/worktrees/
