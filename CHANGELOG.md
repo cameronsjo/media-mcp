@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Hardcover title searches now accept book IDs returned as decimal strings and send numeric IDs to the book details query (#78).
 - Series names from `(Name, #N)` and `(Name, Book N)` no longer keep a trailing comma, and a parenthetical series name can no longer swallow an earlier parenthetical, so `Fourth Wing (Part 1 of 2) [Dramatized Adaptation] (The Empyrean, #1)` yields series `The Empyrean` (#48).
 - Added an attributed exact-record-title corpus and regression matrix for series parsing (#48).
 - Structured series metadata from a book source now takes precedence over title parsing from another source.
