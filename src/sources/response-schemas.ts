@@ -421,7 +421,10 @@ export const HardcoverBookSchema = z
 
 const HardcoverSearchDocumentSchema = z
   .object({
-    id: z.number(),
+    id: z.union([
+      z.number(),
+      z.string().regex(/^\d+$/).transform(Number).pipe(z.int32().positive()),
+    ]),
     title: z.string(),
     slug: z.string(),
     author_names: z.array(z.string()).optional().default([]),

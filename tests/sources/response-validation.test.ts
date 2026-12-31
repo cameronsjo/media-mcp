@@ -421,7 +421,7 @@ describe('source response validation', () => {
     expect(cache.get(SQLiteCache.makeKey('hardcover', 'search', 'Malformed'))).toBeNull();
   });
 
-  it('accepts sparse Hardcover book data with extra fields', async () => {
+  it.each([1, '1'])('accepts sparse Hardcover data with search ID %j', async (id) => {
     const logger = new Logger('test');
     const source = new HardcoverSource(
       { apiKey: 'test-api-key' },
@@ -438,7 +438,7 @@ describe('source response validation', () => {
                 hits: [
                   {
                     document: {
-                      id: 1,
+                      id,
                       title: 'Sparse Book',
                       slug: 'sparse-book',
                       extra_field: true,
@@ -470,6 +470,26 @@ describe('source response validation', () => {
     expect(result?.title).toBe('Sparse Book');
     expect(result?.identifier).toBe('1');
     expect(result?.source).toBe('hardcover');
+    expect(mockRequest).toHaveBeenCalledTimes(2);
+    const detailRequest = JSON.parse(String(mockRequest.mock.calls[1][1]?.body));
+    expect(detailRequest.variables).toEqual({ id: 1 });
+  });
+
+  it.each(['', '1x', '1.5', '2147483648'])('rejects invalid Hardcover search ID %j', async (id) => {
+    const logger = new Logger('test');
+    const source = new HardcoverSource(
+      { apiKey: 'test-api-key' },
+      cache,
+      logger,
+      new RateLimiter(logger)
+    );
+    const document = { id, title: 'Invalid ID', slug: 'invalid-id' };
+    mockRequest.mockResolvedValueOnce(
+      jsonResponse({ data: { search: { results: { hits: [{ document }] } } } })
+    );
+
+    await expect(source.searchByTitleAuthor('Invalid ID')).resolves.toBeNull();
+    expect(mockRequest).toHaveBeenCalledTimes(1);
   });
 
   it('returns null for a malformed successful Hardcover ISBN response', async () => {
